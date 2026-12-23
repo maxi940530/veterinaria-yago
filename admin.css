@@ -1,0 +1,203 @@
+:root {
+  --celeste: #7fd0f5;
+  --celeste-oscuro: #4fb8e8;
+  --verde: #14532d;
+  --crema: #f7f4ee;
+  --blanco: #ffffff;
+  --gris: #5e6872;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--verde);
+  background: var(--crema);
+}
+
+main {
+  flex: 1;
+}
+
+.vc-navbar {
+  background-color: var(--verde) !important;
+  border-bottom: 5px solid var(--celeste);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+}
+.vc-navbar .navbar-brand { color: var(--blanco) !important; }
+.vc-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+}
+.vc-navbar .nav-link:hover,
+.vc-navbar .nav-link.active {
+  background-color: var(--celeste);
+  color: var(--verde) !important;
+}
+.vc-navbar .navbar-toggler-icon {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+.navbar-toggler {
+  background-color: rgb(255, 255, 255);
+}
+
+main h1 {
+  color: var(--verde);
+  font-weight: 800;
+}
+
+main h2 {
+  color: var(--verde);
+  font-weight: 800;
+}
+
+#total {
+  background-color: var(--verde) !important;
+}
+
+.table thead th {
+  background-color: var(--verde);
+  color: var(--blanco);
+  border-bottom: 3px solid var(--celeste);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--celeste);
+  box-shadow: 0 0 0 0.22rem rgba(79, 184, 232, 0.3);
+}
+
+footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.4rem 2rem;
+  padding: 2.4rem clamp(1rem, 5vw, 5rem);
+  color: var(--blanco);
+  background: var(--verde);
+  border-top: 5px solid var(--celeste);
+}
+
+footer p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-info p:first-child {
+  margin-bottom: 0.4rem;
+  color: var(--blanco);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.footer-redes {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.footer-redes a {
+  padding: 0.55rem 0.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.footer-redes a:hover {
+  background: var(--celeste);
+  color: var(--verde) !important;
+}
+
+.footer-copy {
+  grid-column: 1 / -1;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 780px) {
+  footer {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-copy {
+    grid-column: 1;
+  }
+}
+
+.vc-navbar .dropdown-menu {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(20, 83, 45, 0.18);
+}
+.vc-navbar .dropdown-item {
+  color: var(--verde);
+  font-weight: 600;
+  border-radius: 0;
+}
+.vc-navbar .dropdown-item:hover,
+.vc-navbar .dropdown-item:focus {
+  background-color: var(--crema);
+  color: var(--verde);
+  transform: none;
+}
+.vc-navbar .dropdown-item.active,
+.vc-navbar .dropdown-item:active {
+  background-color: var(--celeste);
+  color: var(--verde);
+}
+
+.observaciones {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  min-width: 12rem;
+}
+
+.foto-mascota {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.foto-mascota-vacia {
+  display: grid;
+  place-items: center;
+  background-color: var(--crema);
+  border: 1px solid #dee2e6;
+  font-size: 1.2rem;
+}
+
+.vista-previa-mascota {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Botones y etiquetas de Bootstrap en celeste */
+.btn-danger {
+  --bs-btn-color: #14532d; --bs-btn-bg: #7fd0f5; --bs-btn-border-color: #7fd0f5;
+  --bs-btn-hover-color: #14532d; --bs-btn-hover-bg: #4fb8e8; --bs-btn-hover-border-color: #4fb8e8;
+  --bs-btn-active-color: #14532d; --bs-btn-active-bg: #38a9dc; --bs-btn-active-border-color: #38a9dc;
+  --bs-btn-disabled-color: #14532d; --bs-btn-disabled-bg: #7fd0f5; --bs-btn-disabled-border-color: #7fd0f5;
+  --bs-btn-focus-shadow-rgb: 79, 184, 232;
+}
+.btn-outline-danger {
+  --bs-btn-color: #0b6a94; --bs-btn-border-color: #4fb8e8;
+  --bs-btn-hover-color: #14532d; --bs-btn-hover-bg: #7fd0f5; --bs-btn-hover-border-color: #7fd0f5;
+  --bs-btn-active-color: #14532d; --bs-btn-active-bg: #4fb8e8; --bs-btn-active-border-color: #4fb8e8;
+  --bs-btn-focus-shadow-rgb: 79, 184, 232;
+}
+.badge.text-bg-danger {
+  background-color: #7fd0f5 !important;
+  color: #14532d !important;
+}

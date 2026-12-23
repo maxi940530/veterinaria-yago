@@ -1,0 +1,415 @@
+
+/* ---------- Veterinaria Yago - Institucional ---------- */
+
+:root {
+  --celeste: #7fd0f5;
+  --celeste-oscuro: #4fb8e8;
+  --verde: #14532d;
+  --verde-suave: #1f6b43;
+  --crema: #f7f4ee;
+  --blanco: #ffffff;
+  --gris: #5e6872;
+  --gris-claro: #e8eaed;
+  --sombra: 0 10px 28px rgba(20, 83, 45, 0.12);
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--verde);
+  background: var(--crema);
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* ---------- Navbar Bootstrap ---------- */
+
+.vc-navbar {
+  background-color: var(--verde) !important;
+  border-bottom: 5px solid var(--celeste);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+}
+
+.vc-navbar .navbar-brand {
+  color: var(--blanco) !important;
+}
+
+.vc-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+}
+
+.vc-navbar .nav-link:hover,
+.vc-navbar .nav-link.active {
+  background-color: var(--celeste);
+  color: var(--verde) !important;
+}
+
+.vc-navbar .navbar-toggler-icon {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.navbar-toggler {
+  background-color: rgb(255, 255, 255);
+}
+
+
+/* ---------- Contenido principal ---------- */
+
+main {
+  width: min(1400px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3rem 0 4.5rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.25rem, 5vw, 4.4rem);
+  color: var(--blanco);
+}
+
+h2 {
+  margin-bottom: 0.9rem;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  color: var(--verde);
+}
+
+h3 {
+  margin-top: 0.85rem;
+  font-size: 1.15rem;
+}
+
+p {
+  color: var(--gris);
+}
+
+
+/* ---------- Quiénes somos ---------- */
+
+.quienes-somos {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 7vw, 5rem);
+  color: var(--blanco);
+  background: linear-gradient(
+    115deg,
+    #1f7a48 0%,
+    #1f6b43 68%,
+    var(--verde) 100%
+  );
+  border-radius: 0 0 34px 34px;
+  box-shadow: var(--sombra);
+}
+
+.quienes-somos::after {
+  content: "🐶";
+  position: absolute;
+  right: 4%;
+  bottom: -4rem;
+  font-size: clamp(8rem, 22vw, 15rem);
+  color: rgba(255, 255, 255, 0.08);
+  line-height: 1;
+}
+
+.quienes-somos p {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.08rem;
+}
+
+
+/* ---------- Historia, servicios y equipo ---------- */
+
+.historia,
+.servicios,
+.equipo {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--blanco);
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+}
+
+.historia {
+  border-left: 7px solid var(--celeste);
+}
+
+
+/* ---------- Misión y visión ---------- */
+
+.mision-vision {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.mision,
+.vision {
+  min-height: 180px;
+  padding: 2rem;
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+}
+
+.mision {
+  color: var(--blanco);
+  background: var(--verde);
+}
+
+.mision h2,
+.mision p {
+  color: var(--blanco);
+}
+
+.vision {
+  background: var(--blanco);
+  border-top: 6px solid var(--celeste);
+}
+
+
+
+
+.vc-servicio {
+  position: relative;
+  padding: 0.95rem 1rem 0.95rem 2.65rem;
+  background: var(--crema);
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  color: var(--verde);
+}
+
+.vc-servicio::before {
+  content: "✓";
+  position: absolute;
+  left: 1rem;
+  top: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--verde);
+  background: var(--celeste);
+  border-radius: 50%;
+  font-size: 0.78rem;
+}
+
+
+
+
+.equipo {
+  width: 100%;
+}
+
+
+
+.vc-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vc-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(20, 83, 45, 0.16);
+}
+
+
+.vc-card .card-img-top {
+  display: block;
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+
+
+
+.vc-card .card-body {
+  padding: 1.25rem;
+}
+
+.vc-card .card-title {
+  color: var(--verde);
+  font-weight: 700;
+}
+
+.vc-card .card-text {
+  color: var(--verde);
+  font-weight: 700;
+}
+
+
+
+footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.4rem 2rem;
+  padding: 2.4rem clamp(1rem, 5vw, 5rem);
+  color: var(--blanco);
+  background: var(--verde);
+  border-top: 5px solid var(--celeste);
+}
+
+footer p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer-info p:first-child {
+  margin-bottom: 0.4rem;
+  color: var(--blanco);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.footer-redes {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.footer-redes a {
+  padding: 0.55rem 0.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.footer-redes a:hover {
+  background: var(--celeste);
+  color: var(--verde) !important;
+}
+
+.footer-copy {
+  grid-column: 1 / -1;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.88rem;
+}
+
+
+
+
+@media (max-width: 780px) {
+
+  main {
+    width: min(100% - 2rem, 1400px);
+    padding-top: 2rem;
+  }
+
+  .mision-vision {
+    grid-template-columns: 1fr;
+  }
+
+
+
+  .vc-card .card-img-top {
+    height: 320px;
+  }
+
+  footer {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-copy {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 480px) {
+
+  main {
+    width: calc(100% - 1rem);
+    padding-top: 1.25rem;
+  }
+
+  .quienes-somos,
+  .historia,
+  .servicios,
+  .equipo,
+  .mision,
+  .vision {
+    border-radius: 12px;
+  }
+
+  .vc-card .card-img-top {
+    height: 280px;
+  }
+
+  .footer-redes {
+    flex-wrap: wrap;
+  }
+}
+
+.vc-navbar .dropdown-menu {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(20, 83, 45, 0.18);
+}
+.vc-navbar .dropdown-item {
+  color: var(--verde);
+  font-weight: 600;
+  border-radius: 0;
+}
+.vc-navbar .dropdown-item:hover,
+.vc-navbar .dropdown-item:focus {
+  background-color: var(--crema);
+  color: var(--verde);
+  transform: none;
+}
+.vc-navbar .dropdown-item.active,
+.vc-navbar .dropdown-item:active {
+  background-color: var(--celeste);
+  color: var(--verde);
+}
+
+/* Botones y etiquetas de Bootstrap en celeste */
+.btn-danger {
+  --bs-btn-color: #14532d; --bs-btn-bg: #7fd0f5; --bs-btn-border-color: #7fd0f5;
+  --bs-btn-hover-color: #14532d; --bs-btn-hover-bg: #4fb8e8; --bs-btn-hover-border-color: #4fb8e8;
+  --bs-btn-active-color: #14532d; --bs-btn-active-bg: #38a9dc; --bs-btn-active-border-color: #38a9dc;
+  --bs-btn-disabled-color: #14532d; --bs-btn-disabled-bg: #7fd0f5; --bs-btn-disabled-border-color: #7fd0f5;
+  --bs-btn-focus-shadow-rgb: 79, 184, 232;
+}
+.btn-outline-danger {
+  --bs-btn-color: #0b6a94; --bs-btn-border-color: #4fb8e8;
+  --bs-btn-hover-color: #14532d; --bs-btn-hover-bg: #7fd0f5; --bs-btn-hover-border-color: #7fd0f5;
+  --bs-btn-active-color: #14532d; --bs-btn-active-bg: #4fb8e8; --bs-btn-active-border-color: #4fb8e8;
+  --bs-btn-focus-shadow-rgb: 79, 184, 232;
+}
+.badge.text-bg-danger {
+  background-color: #7fd0f5 !important;
+  color: #14532d !important;
+}

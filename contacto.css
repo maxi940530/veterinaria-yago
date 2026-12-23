@@ -1,0 +1,347 @@
+
+/* Veterinaria Yago - Contacto */
+
+:root {
+  --vc-celeste: #7fd0f5;
+  --vc-celeste-oscuro: #4fb8e8;
+  --vc-verde: #14532d;
+  --vc-crema: #f7f4ee;
+  --vc-blanco: #ffffff;
+  --vc-gris: #5e6872;
+  --vc-borde: #d9dee3;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--vc-verde);
+  background: var(--vc-crema);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Encabezado */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: var(--vc-verde);
+  border-bottom: 5px solid var(--vc-celeste);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+}
+
+.logo a {
+  color: var(--vc-blanco);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.logo a::before {
+  content: "🐶";
+  margin-right: 0.55rem;
+  color: var(--vc-celeste);
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+}
+
+header nav a {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--vc-blanco);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+header nav a:hover {
+  background: var(--vc-celeste);
+  transform: translateY(-1px);
+  color: var(--vc-verde) !important;
+}
+
+/* Contenido */
+main {
+  flex: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+main h1,
+main h2 {
+  color: var(--vc-verde);
+  font-weight: 800;
+}
+
+main h1 {
+  position: relative;
+  margin-bottom: 1rem;
+  padding-bottom: 0.7rem;
+}
+
+main h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 72px;
+  height: 5px;
+  background: var(--vc-celeste);
+  border-radius: 999px;
+}
+
+main p {
+  color: var(--vc-gris);
+  margin-bottom: 16px;
+}
+
+/* Formulario */
+.formulario-contacto {
+  flex: 1 1 55%;
+}
+
+form {
+  padding: 2rem;
+  background: var(--vc-blanco);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(20, 83, 45, 0.12);
+}
+
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--vc-verde);
+  font-weight: 700;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  color: var(--vc-verde);
+  background-color: #fff;
+  border: 1px solid var(--vc-borde);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.campo textarea {
+  min-height: 135px;
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--vc-celeste);
+  box-shadow: 0 0 0 0.22rem rgba(79, 184, 232, 0.3);
+}
+
+form button {
+  width: 100%;
+  min-height: 48px;
+  background-color: var(--vc-celeste);
+  border: 1px solid var(--vc-celeste);
+  border-radius: 10px;
+  color: var(--vc-verde);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+form button:hover {
+  background-color: var(--vc-celeste-oscuro);
+  border-color: var(--vc-celeste-oscuro);
+  color: var(--vc-verde) !important;
+}
+
+/* Tarjetas laterales */
+.info-contacto {
+  flex: 1 1 35%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tarjeta-info {
+  background: var(--vc-blanco);
+  border-top: 6px solid var(--vc-celeste);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 28px rgba(20, 83, 45, 0.12);
+}
+
+.tarjeta-info:nth-of-type(2) {
+  border-top-color: var(--vc-verde);
+}
+
+.tarjeta-info ul {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.tarjeta-info li {
+  padding: 0.45rem 0;
+  color: var(--vc-gris);
+  border-bottom: 1px solid #edf0f2;
+}
+
+.tarjeta-info li:last-child {
+  border-bottom: 0;
+}
+
+.tarjeta-info strong {
+  color: var(--vc-verde);
+}
+
+/* Pie de página */
+footer {
+  background-color: var(--vc-verde);
+  color: var(--vc-crema);
+  border-top: 5px solid var(--vc-celeste);
+  padding: 40px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+footer p {
+  color: var(--vc-crema);
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+.footer-redes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-redes a:hover {
+  color: var(--vc-celeste);
+}
+
+.footer-copy {
+  width: 100%;
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.8;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+/* Responsive */
+@media (max-width: 767.98px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  header nav ul {
+    flex-wrap: wrap;
+  }
+
+  main {
+    flex-direction: column;
+  }
+
+  form {
+    padding: 1.25rem;
+  }
+}
+/* ---------- Bootstrap: Navbar ---------- */
+.vc-navbar {
+  background-color: var(--vc-verde) !important;
+  border-bottom: 5px solid var(--vc-celeste);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+}
+.vc-navbar .navbar-brand { color: var(--vc-blanco) !important; }
+.vc-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+}
+.vc-navbar .nav-link:hover,
+.vc-navbar .nav-link.active {
+  background-color: var(--vc-celeste);
+  color: var(--vc-verde) !important;
+}
+.vc-navbar .navbar-toggler-icon {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+.navbar-toggler {
+    background-color: rgb(255, 255, 255);
+}
+
+.vc-navbar .dropdown-menu {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(20, 83, 45, 0.18);
+}
+.vc-navbar .dropdown-item {
+  color: var(--vc-verde);
+  font-weight: 600;
+  border-radius: 0;
+}
+.vc-navbar .dropdown-item:hover,
+.vc-navbar .dropdown-item:focus {
+  background-color: var(--vc-crema);
+  color: var(--vc-verde);
+  transform: none;
+}
+.vc-navbar .dropdown-item.active,
+.vc-navbar .dropdown-item:active {
+  background-color: var(--vc-celeste);
+  color: var(--vc-verde);
+}
+
+/* Botones y etiquetas de Bootstrap en celeste */
+.btn-danger {
+  --bs-btn-color: #14532d; --bs-btn-bg: #7fd0f5; --bs-btn-border-color: #7fd0f5;
+  --bs-btn-hover-color: #14532d; --bs-btn-hover-bg: #4fb8e8; --bs-btn-hover-border-color: #4fb8e8;
+  --bs-btn-active-color: #14532d; --bs-btn-active-bg: #38a9dc; --bs-btn-active-border-color: #38a9dc;
+  --bs-btn-disabled-color: #14532d; --bs-btn-disabled-bg: #7fd0f5; --bs-btn-disabled-border-color: #7fd0f5;
+  --bs-btn-focus-shadow-rgb: 79, 184, 232;
+}
+.btn-outline-danger {
+  --bs-btn-color: #0b6a94; --bs-btn-border-color: #4fb8e8;
+  --bs-btn-hover-color: #14532d; --bs-btn-hover-bg: #7fd0f5; --bs-btn-hover-border-color: #7fd0f5;
+  --bs-btn-active-color: #14532d; --bs-btn-active-bg: #4fb8e8; --bs-btn-active-border-color: #4fb8e8;
+  --bs-btn-focus-shadow-rgb: 79, 184, 232;
+}
+.badge.text-bg-danger {
+  background-color: #7fd0f5 !important;
+  color: #14532d !important;
+}

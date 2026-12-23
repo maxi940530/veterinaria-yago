@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Veterinaria Yago</title>
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="contacto.css">
+        <script src="./auth.js"></script>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark vc-navbar sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">🐶 Veterinaria "Yago"</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="institucional.html">Institucional</a></li>
+            <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+            <li class="nav-item dropdown d-none" data-solo-admin>
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Administración</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="mascotas.html">Mascotas</a></li>
+                <li><a class="dropdown-item" href="veterinarios.html">Veterinarios</a></li>
+                <li><a class="dropdown-item" href="turnos.html">Turnos</a></li>
+                <li><a class="dropdown-item" href="historia-clinica.html">Historia Clínica</a></li>
+              </ul>
+            </li>
+            <li class="nav-item" data-solo-visitante><a class="nav-link" href="login.html">Iniciar sesión</a></li>
+            <li class="nav-item d-none" data-solo-admin><a class="nav-link" href="#" id="cerrar-sesion">Cerrar sesión</a></li>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+              <button class="btn btn-danger w-100" type="button" data-bs-toggle="modal" data-bs-target="#turnoModal">
+                Solicitar un Turno
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+      <div class="row g-4">
+
+        <section class="col-12 col-lg-7 formulario-contacto">
+            <h1>Envianos tu consulta</h1>
+            <p>Completá el siguiente formulario y nos pondremos en contacto a la brevedad para atender a tu mascota.</p>
+
+            <div class="alert alert-success d-none" id="alertEnviado" role="alert">
+                ¡Gracias! Recibimos tu consulta, te vamos a contactar a la brevedad.
+            </div>
+
+            <form id="formContacto" action="#" method="POST">
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre y Apellido</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Correo electrónico</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="nombre@ejemplo.com" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="telefono" class="form-label">Teléfono</label>
+                    <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Ej: 3441234567">
+                </div>
+
+                <div class="mb-3">
+                    <label for="motivo" class="form-label">Motivo de consulta</label>
+                    <select class="form-select" id="motivo" name="motivo">
+                        <option selected value="general">Consulta general</option>
+                        <option value="turnos">Información sobre turnos</option>
+                        <option value="especialidades">Consultas sobre especialidades</option>
+                        <option value="urgencias">Urgencias</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="mensaje" class="form-label">Mensaje</label>
+                    <textarea class="form-control" id="mensaje" name="mensaje" rows="4" placeholder="Escribí tu mensaje..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-danger w-100">Enviar consulta</button>
+            </form>
+        </section>
+
+        <aside class="col-12 col-lg-5">
+            <div class="card mb-4 tarjeta-info">
+                <div class="card-body">
+                    <h2 class="h4">Información de contacto</h2>
+                    <ul class="list-unstyled mt-3 mb-0">
+                        <li class="mb-2"><strong>Dirección:</strong> Av. Siempre Viva 742, Paraná, Entre Ríos</li>
+                        <li class="mb-2"><strong>Teléfono:</strong> (0344) 415-2233</li>
+                        <li class="mb-2"><strong>Urgencias:</strong> (0344) 415-0000</li>
+                        <li class="mb-0"><strong>Email:</strong> contacto@veterinariayago.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card tarjeta-info">
+                <div class="card-body">
+                    <h2 class="h4">Horarios de atención</h2>
+                    <ul class="list-unstyled mt-3 mb-0">
+                        <li class="mb-2"><strong>Lunes a Viernes:</strong> 8 a 13 hs y 16 a 20 hs</li>
+                        <li class="mb-2"><strong>Sábados:</strong> 8 a 12 hs</li>
+                        <li class="mb-0"><strong>Domingos y Feriados:</strong> Guardias</li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <footer>
+        <div class="footer-info">
+            <p>Veterinaria Yago</p>
+            <p>Dirección: Av. Siempre Viva 742, Paraná, Entre Ríos</p>
+            <p>Teléfono: (0344) 415-2233</p>
+            <p>Horario: Lunes a Viernes de 8 a 13 hs, por la tarde de 16 a 20 hs · Sábados de 8 a 12 hs</p>
+        </div>
+        <div class="footer-redes">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+        </div>
+        <div class="footer-copy">
+            <p>&copy; 2026 Veterinaria Yago. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    
+    <div class="modal fade" id="turnoModal" tabindex="-1" aria-labelledby="turnoModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header vc-navbar text-white">
+          <h5 class="modal-title" id="turnoModalLabel">Solicitar un Turno</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="solicitudTurnoForm" novalidate>
+          <div class="modal-body">
+            <div id="solicitudTurnoMensaje" class="alert d-none" role="alert"></div>
+            <div class="mb-3">
+              <label for="turnoNombre" class="form-label">Nombre y Apellido</label>
+              <input type="text" class="form-control" id="turnoNombre" required maxlength="100" placeholder="Ej: Juan Pérez">
+            </div>
+            <div class="mb-3">
+              <label for="turnoMascota" class="form-label">Nombre de la mascota</label>
+              <input type="text" class="form-control" id="turnoMascota" required maxlength="80" placeholder="Ej: Firulais">
+            </div>
+            <div class="mb-3">
+              <label for="turnoVeterinario" class="form-label">Veterinario</label>
+              <select class="form-select" id="turnoVeterinario" required></select>
+            </div>
+            <div class="row g-3">
+              <div class="col-7">
+                <label for="turnoFecha" class="form-label">Fecha deseada</label>
+                <input type="date" class="form-control" id="turnoFecha" required>
+              </div>
+              <div class="col-5">
+                <label for="turnoHora" class="form-label">Horario</label>
+                <input type="time" class="form-control" id="turnoHora" required>
+              </div>
+            </div>
+            <p class="form-text mt-3 mb-0">La solicitud quedará pendiente de confirmación por parte de la veterinaria.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-danger">Confirmar solicitud</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+<script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./solicitar-turno.js"></script>
+<script>
+    document.getElementById('formContacto').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('alertEnviado').classList.remove('d-none');
+        this.reset();
+    });
+</script>
+    </body>
+</html>

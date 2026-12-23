@@ -1,0 +1,354 @@
+
+/*Veterinaria Yago - Inicio */
+
+:root {
+  --celeste: #7fd0f5;
+  --celeste-oscuro: #4fb8e8;
+  --verde: #14532d;
+  --verde-suave: #1f6b43;
+  --crema: #f7f4ee;
+  --blanco: #ffffff;
+  --gris: #5e6872;
+  --gris-claro: #e8eaed;
+  --sombra: 0 10px 28px rgba(20, 83, 45, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--verde);
+  background: var(--crema);
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Encabezado y navegación ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1rem clamp(1rem, 5vw, 5rem);
+  color: var(--blanco);
+  background: var(--verde);
+  border-bottom: 5px solid var(--celeste);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+}
+
+header h1 {
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--blanco);
+}
+
+header h1::before {
+  content: "🐶";
+  margin-right: 0.55rem;
+  color: var(--celeste);
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: 0.65rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--blanco);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: var(--celeste);
+  transform: translateY(-1px);
+  outline: none;
+  color: var(--verde) !important;
+}
+
+.boton-container button {
+  padding: 0.65rem 1.2rem;
+  background: var(--celeste);
+  color: var(--verde);
+  border: none;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.boton-container button:hover {
+  background: var(--celeste-oscuro);
+  transform: translateY(-1px);
+  color: var(--verde) !important;
+}
+
+/* ---------- Contenido principal ---------- */
+main {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3rem 0 4.5rem;
+}
+
+main h2 {
+  margin-bottom: 0.9rem;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  color: var(--verde);
+}
+
+main h3 {
+  max-width: 700px;
+  margin-bottom: 2rem;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--gris);
+}
+
+main > img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+  margin-bottom: 1.2rem;
+}
+
+/* ---------- Servicios (Inicio) ---------- */
+.servicios-inicio {
+  margin-top: 2.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--blanco);
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+}
+
+.servicios-inicio h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--verde);
+}
+
+.servicios-inicio > p {
+  max-width: 100%;
+  margin-bottom: 1.5rem;
+  color: var(--gris);
+}
+
+.servicios-inicio ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 1.2rem;
+  margin-bottom: 1.5rem;
+  list-style: none;
+}
+
+.servicios-inicio li {
+  position: relative;
+  padding: 0.95rem 1rem 0.95rem 2.65rem;
+  background: var(--crema);
+  border-radius: 12px;
+  color: var(--verde);
+  font-weight: 700;
+}
+
+.servicios-inicio li::before {
+  content: "✓";
+  position: absolute;
+  left: 1rem;
+  top: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--verde);
+  background: var(--celeste);
+  border-radius: 50%;
+  font-size: 0.78rem;
+}
+
+.servicios-inicio > p:last-child {
+  margin-bottom: 0;
+  font-weight: 700;
+  color: var(--verde);
+}
+
+/* ---------- Pie de página ---------- */
+footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.4rem 2rem;
+  padding: 2.4rem clamp(1rem, 5vw, 5rem);
+  color: var(--blanco);
+  background: var(--verde);
+  border-top: 5px solid var(--celeste);
+}
+
+footer p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer-info p:first-child {
+  margin-bottom: 0.4rem;
+  color: var(--blanco);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.footer-redes {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.footer-redes a {
+  padding: 0.55rem 0.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.footer-redes a:hover {
+  background: var(--celeste);
+  color: var(--verde) !important;
+}
+
+.footer-copy {
+  grid-column: 1 / -1;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.88rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 780px) {
+  header {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+  }
+
+  .servicios-inicio ul,
+  footer {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-copy {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    width: min(100% - 1rem, 1120px);
+    padding-top: 1.25rem;
+  }
+
+  .servicios-inicio {
+    border-radius: 12px;
+  }
+
+  nav a {
+    padding: 0.55rem 0.7rem;
+  }
+}
+
+/* ---------- Bootstrap: Navbar ---------- */
+.vc-navbar {
+  background-color: var(--verde) !important;
+  border-bottom: 5px solid var(--celeste);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+}
+.vc-navbar .navbar-brand { color: var(--blanco) !important; }
+.vc-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+}
+.vc-navbar .nav-link:hover,
+.vc-navbar .nav-link.active {
+  background-color: var(--celeste);
+  color: var(--verde) !important;
+}
+.vc-navbar .navbar-toggler-icon {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+.navbar-toggler {
+    background-color: rgb(255, 255, 255);
+}
+
+.vc-navbar .dropdown-menu {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(20, 83, 45, 0.18);
+}
+.vc-navbar .dropdown-item {
+  color: var(--verde);
+  font-weight: 600;
+  border-radius: 0;
+}
+.vc-navbar .dropdown-item:hover,
+.vc-navbar .dropdown-item:focus {
+  background-color: var(--crema);
+  color: var(--verde);
+  transform: none;
+}
+.vc-navbar .dropdown-item.active,
+.vc-navbar .dropdown-item:active {
+  background-color: var(--celeste);
+  color: var(--verde);
+}
+
+/* Botones y etiquetas de Bootstrap en celeste */
+.btn-danger {
+  --bs-btn-color: #14532d; --bs-btn-bg: #7fd0f5; --bs-btn-border-color: #7fd0f5;
+  --bs-btn-hover-color: #14532d; --bs-btn-hover-bg: #4fb8e8; --bs-btn-hover-border-color: #4fb8e8;
+  --bs-btn-active-color: #14532d; --bs-btn-active-bg: #38a9dc; --bs-btn-active-border-color: #38a9dc;
+  --bs-btn-disabled-color: #14532d; --bs-btn-disabled-bg: #7fd0f5; --bs-btn-disabled-border-color: #7fd0f5;
+  --bs-btn-focus-shadow-rgb: 79, 184, 232;
+}
+.btn-outline-danger {
+  --bs-btn-color: #0b6a94; --bs-btn-border-color: #4fb8e8;
+  --bs-btn-hover-color: #14532d; --bs-btn-hover-bg: #7fd0f5; --bs-btn-hover-border-color: #7fd0f5;
+  --bs-btn-active-color: #14532d; --bs-btn-active-bg: #4fb8e8; --bs-btn-active-border-color: #4fb8e8;
+  --bs-btn-focus-shadow-rgb: 79, 184, 232;
+}
+.badge.text-bg-danger {
+  background-color: #7fd0f5 !important;
+  color: #14532d !important;
+}
